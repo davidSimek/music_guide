@@ -1,0 +1,12 @@
+<div class="quiz" id="{{ .Get "id" }}">
+  <p><strong>{{ .Get "question" }}</strong></p>
+  <div class="quiz-buttons">
+    <button class="quiz-answer" data-correct="{{ .Get "correctTrue" | default "true" }}">True</button>
+    <button class="quiz-answer" data-correct="{{ .Get "correctFalse" | default "false" }}">False</button>
+  </div>
+</div>
+
+{{ if not (.Page.Scratch.Get "quizJS") }}
+<script src="{{ "/js/quiz.js" | relURL }}"></script>
+{{ .Page.Scratch.Set "quizJS" true }}
+{{ end }}
