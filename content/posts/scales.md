@@ -1,7 +1,7 @@
 +++
 date = '2025-08-30T15:24:23+02:00'
 draft = false
-title = 'What notes we use and what are scales?'
+title = 'What even is sound and how does it relate to music?'
 author = 'David Šimek'
 +++
 
@@ -10,7 +10,7 @@ This chapter contains many terms and you don't have to remember them all, the po
 {{< /admonition >}}
 
 
-# How does sound work?
+## How does sound work?
 
 You can look at sound like vibrations of air. The most simple sound from music viewpoint is **sine wave**. Sine wave looks like this:
 

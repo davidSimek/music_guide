@@ -1,0 +1,43 @@
+<div class="rhythm-canvas-wrapper" style="width: 100%; height: {{ .Get "height" | default "80" }}px; margin-bottom: 30px;">
+  
+  <!-- Hidden audio player -->
+  <audio 
+    id="{{ .Get "id" }}-audio" 
+    src="{{ .Get "src" }}" 
+    preload="auto"
+    style="display:none;">
+  </audio>
+
+  <!-- Play button -->
+  <button class="rhythm-play-btn" id="{{ .Get "id" }}-play">▶ Play</button>
+
+  <!-- Canvas -->
+  <canvas 
+    class="rhythm-canvas" 
+    id="{{ .Get "id" }}-canvas"
+    data-timestamps='{{ .Get "timestamps" }}'
+    style="width: 100%; height: 100%;">
+  </canvas>
+</div>
+
+{{ if not (.Page.Scratch.Get "rhythmJS") }}
+  <script src="{{ "js/rhythmplayer.js" | relURL }}"></script>
+  {{ .Page.Scratch.Set "rhythmJS" true }}
+{{ end }}
+
+<style>
+.rhythm-play-btn {
+  background: #4CAF50;
+  border: none;
+  color: white;
+  font-size: 18px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 5px;
+  transition: background 0.2s;
+}
+.rhythm-play-btn:hover {
+  background: #45a049;
+}
+</style>
